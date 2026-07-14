@@ -103,29 +103,35 @@ type DNATest struct {
 
 // DNAMatch represents a pairwise DNA match between two kits.
 type DNAMatch struct {
-	ID                    *string               `xml:"id,attr,omitempty"`
-	Handle                string                `xml:"handle,attr"`
-	Priv                  *bool                 `xml:"priv,attr,omitempty"`
-	Change                string                `xml:"change,attr"`
-	SubjectTest           *SubjectTest          `xml:"subject_test,omitempty"`
-	MatchTest             *MatchTest            `xml:"match_test,omitempty"`
-	SharedCM              *SharedCM             `xml:"shared_cm,omitempty"`
-	PercentShared         *PercentShared        `xml:"percent_shared,omitempty"`
-	SegmentCount          *SegmentCount         `xml:"segment_count,omitempty"`
-	LargestSegmentCM      *LargestSegmentCM     `xml:"largest_segment_cm,omitempty"`
-	PredictedRelationship *string               `xml:"predicted_relationship,omitempty"`
-	PredictedGenerations  *PredictedGenerations `xml:"predicted_generations,omitempty"`
-	SharedAncestor        []SharedAncestor      `xml:"shared_ancestor,omitempty"`
-	DNASegment            []DNASegment          `xml:"dna_segment,omitempty"`
-	Attribute             []Attribute           `xml:"attribute,omitempty"`
-	Objref                []Objref              `xml:"objref,omitempty"`
-	Noteref               []Noteref             `xml:"noteref,omitempty"`
-	Citationref           []Citationref         `xml:"citationref,omitempty"`
-	Tagref                []Tagref              `xml:"tagref,omitempty"`
+	ID                       *string                   `xml:"id,attr,omitempty"`
+	Handle                   string                    `xml:"handle,attr"`
+	Priv                     *bool                     `xml:"priv,attr,omitempty"`
+	Change                   string                    `xml:"change,attr"`
+	SubjectTest              *SubjectTest              `xml:"subject_test,omitempty"`
+	MatchTest                *MatchTest                `xml:"match_test,omitempty"`
+	SharedCM                 *SharedCM                 `xml:"shared_cm,omitempty"`
+	SharedCMWeighted         *SharedCMWeighted         `xml:"shared_cm_weighted,omitempty"`
+	PercentShared            *PercentShared            `xml:"percent_shared,omitempty"`
+	SegmentCount             *SegmentCount             `xml:"segment_count,omitempty"`
+	LargestSegmentCM         *LargestSegmentCM         `xml:"largest_segment_cm,omitempty"`
+	LargestSegmentCMWeighted *LargestSegmentCMWeighted `xml:"largest_segment_cm_weighted,omitempty"`
+	PredictedRelationship    []PredictedRelationship   `xml:"predicted_relationship,omitempty"`
+	SharedAncestor           []SharedAncestor          `xml:"shared_ancestor,omitempty"`
+	DNASegment               []DNASegment              `xml:"dna_segment,omitempty"`
+	Attribute                []Attribute               `xml:"attribute,omitempty"`
+	Objref                   []Objref                  `xml:"objref,omitempty"`
+	Noteref                  []Noteref                 `xml:"noteref,omitempty"`
+	Citationref              []Citationref             `xml:"citationref,omitempty"`
+	Tagref                   []Tagref                  `xml:"tagref,omitempty"`
 }
 
 // SharedCM holds the total shared centimorgans as a val attribute.
 type SharedCM struct {
+	Val float64 `xml:"val,attr"`
+}
+
+// SharedCMWeighted holds the weighted total shared centimorgans as a val attribute.
+type SharedCMWeighted struct {
 	Val float64 `xml:"val,attr"`
 }
 
@@ -144,9 +150,23 @@ type LargestSegmentCM struct {
 	Val float64 `xml:"val,attr"`
 }
 
-// PredictedGenerations holds the estimated generations to MRCA as a val attribute.
-type PredictedGenerations struct {
+// LargestSegmentCMWeighted holds the weighted largest segment size in cM as a val attribute.
+type LargestSegmentCMWeighted struct {
 	Val float64 `xml:"val,attr"`
+}
+
+// PredictedRelationship records one predicted relationship path for a DNAMatch,
+// expressed as generations to the MRCA on each side and a probability.
+type PredictedRelationship struct {
+	SubjectMRCAGens *int          `xml:"subject_mrca_gens,attr,omitempty"`
+	SubjectSide     *int          `xml:"subject_side,attr,omitempty"`
+	MatchMRCAGens   *int          `xml:"match_mrca_gens,attr,omitempty"`
+	MatchSide       *int          `xml:"match_side,attr,omitempty"`
+	FullOrHalf      *int          `xml:"full_or_half,attr,omitempty"`
+	Probability     *float64      `xml:"probability,attr,omitempty"`
+	Description     *string       `xml:"description,omitempty"`
+	Noteref         []Noteref     `xml:"noteref,omitempty"`
+	Citationref     []Citationref `xml:"citationref,omitempty"`
 }
 
 // SharedAncestor records a proposed or confirmed MRCA for a DNAMatch.
@@ -160,13 +180,15 @@ type SharedAncestor struct {
 
 // DNASegment is a single shared chromosomal segment within a DNAMatch.
 type DNASegment struct {
-	Chromosome string  `xml:"chromosome,attr"`
-	StartBP    int     `xml:"start_bp,attr"`
-	EndBP      int     `xml:"end_bp,attr"`
-	SharedCM   float64 `xml:"shared_cm,attr"`
-	SNPCount   int     `xml:"snp_count,attr"`
-	Phase      int     `xml:"phase,attr"`
-	IBDState   *int    `xml:"ibd_state,attr,omitempty"`
-	StartRSID  *string `xml:"start_rsid,attr,omitempty"`
-	EndRSID    *string `xml:"end_rsid,attr,omitempty"`
+	Chromosome       string   `xml:"chromosome,attr"`
+	StartBP          int      `xml:"start_bp,attr"`
+	EndBP            int      `xml:"end_bp,attr"`
+	SharedCM         float64  `xml:"shared_cm,attr"`
+	SharedCMWeighted *float64 `xml:"shared_cm_weighted,attr,omitempty"`
+	SNPCount         int      `xml:"snp_count,attr"`
+	Origin           int      `xml:"origin,attr"`
+	IBDState         *int     `xml:"ibd_state,attr,omitempty"`
+	GenomeBuild      *string  `xml:"genome_build,attr,omitempty"`
+	StartRSID        *string  `xml:"start_rsid,attr,omitempty"`
+	EndRSID          *string  `xml:"end_rsid,attr,omitempty"`
 }

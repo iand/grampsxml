@@ -62,18 +62,23 @@ var wellFormedCases180 = []wellFormedCase{
       <subject_test hlink="_T1ABCDEF1234567890"/>
       <match_test hlink="_T2ABCDEF1234567890"/>
       <shared_cm val="142.3"/>
+      <shared_cm_weighted val="138.7"/>
       <percent_shared val="0.0195"/>
       <segment_count val="7"/>
       <largest_segment_cm val="38.2"/>
-      <predicted_relationship>3rd cousin</predicted_relationship>
-      <predicted_generations val="4.1"/>
+      <largest_segment_cm_weighted val="36.9"/>
+      <predicted_relationship subject_mrca_gens="4" subject_side="1" match_mrca_gens="4" match_side="2" full_or_half="1" probability="0.62">
+        <description>3rd cousin</description>
+        <noteref hlink="_N3ABCDEF1234567890"/>
+        <citationref hlink="_C2ABCDEF1234567890"/>
+      </predicted_relationship>
       <shared_ancestor confidence="1">
         <description>Great-great-grandmother</description>
         <person hlink="_P2ABCDEF1234567890"/>
         <noteref hlink="_N2ABCDEF1234567890"/>
       </shared_ancestor>
-      <dna_segment chromosome="3" start_bp="45000000" end_bp="83000000" shared_cm="38.2" snp_count="1203" phase="2" ibd_state="1" start_rsid="rs123456" end_rsid="rs654321"/>
-      <dna_segment chromosome="7" start_bp="12000000" end_bp="30000000" shared_cm="22.1" snp_count="678" phase="0"/>
+      <dna_segment chromosome="3" start_bp="45000000" end_bp="83000000" shared_cm="38.2" shared_cm_weighted="37.1" snp_count="1203" origin="1" ibd_state="1" genome_build="GRCh37" start_rsid="rs123456" end_rsid="rs654321"/>
+      <dna_segment chromosome="7" start_bp="12000000" end_bp="30000000" shared_cm="22.1" snp_count="678" origin="0"/>
       <citationref hlink="_C1ABCDEF1234567890"/>
       <tagref hlink="_TAGABCDEF1234567891"/>
     </dnamatch>
@@ -83,17 +88,30 @@ var wellFormedCases180 = []wellFormedCase{
 			DNAMatches: &DNAMatches{
 				DNAMatch: []DNAMatch{
 					{
-						Handle:                "_M1ABCDEF1234567890",
-						Change:                "1700000001",
-						ID:                    new("DM0001"),
-						SubjectTest:           &SubjectTest{Hlink: "_T1ABCDEF1234567890"},
-						MatchTest:             &MatchTest{Hlink: "_T2ABCDEF1234567890"},
-						SharedCM:              &SharedCM{Val: 142.3},
-						PercentShared:         &PercentShared{Val: 0.0195},
-						SegmentCount:          &SegmentCount{Val: 7},
-						LargestSegmentCM:      &LargestSegmentCM{Val: 38.2},
-						PredictedRelationship: new("3rd cousin"),
-						PredictedGenerations:  &PredictedGenerations{Val: 4.1},
+						Handle:                   "_M1ABCDEF1234567890",
+						Change:                   "1700000001",
+						ID:                       new("DM0001"),
+						SubjectTest:              &SubjectTest{Hlink: "_T1ABCDEF1234567890"},
+						MatchTest:                &MatchTest{Hlink: "_T2ABCDEF1234567890"},
+						SharedCM:                 &SharedCM{Val: 142.3},
+						SharedCMWeighted:         &SharedCMWeighted{Val: 138.7},
+						PercentShared:            &PercentShared{Val: 0.0195},
+						SegmentCount:             &SegmentCount{Val: 7},
+						LargestSegmentCM:         &LargestSegmentCM{Val: 38.2},
+						LargestSegmentCMWeighted: &LargestSegmentCMWeighted{Val: 36.9},
+						PredictedRelationship: []PredictedRelationship{
+							{
+								SubjectMRCAGens: new(4),
+								SubjectSide:     new(1),
+								MatchMRCAGens:   new(4),
+								MatchSide:       new(2),
+								FullOrHalf:      new(1),
+								Probability:     new(0.62),
+								Description:     new("3rd cousin"),
+								Noteref:         []Noteref{{Hlink: "_N3ABCDEF1234567890"}},
+								Citationref:     []Citationref{{Hlink: "_C2ABCDEF1234567890"}},
+							},
+						},
 						SharedAncestor: []SharedAncestor{
 							{
 								Confidence:  "1",
@@ -104,15 +122,17 @@ var wellFormedCases180 = []wellFormedCase{
 						},
 						DNASegment: []DNASegment{
 							{
-								Chromosome: "3",
-								StartBP:    45000000,
-								EndBP:      83000000,
-								SharedCM:   38.2,
-								SNPCount:   1203,
-								Phase:      2,
-								IBDState:   new(1),
-								StartRSID:  new("rs123456"),
-								EndRSID:    new("rs654321"),
+								Chromosome:       "3",
+								StartBP:          45000000,
+								EndBP:            83000000,
+								SharedCM:         38.2,
+								SharedCMWeighted: new(37.1),
+								SNPCount:         1203,
+								Origin:           1,
+								IBDState:         new(1),
+								GenomeBuild:      new("GRCh37"),
+								StartRSID:        new("rs123456"),
+								EndRSID:          new("rs654321"),
 							},
 							{
 								Chromosome: "7",
@@ -120,7 +140,7 @@ var wellFormedCases180 = []wellFormedCase{
 								EndBP:      30000000,
 								SharedCM:   22.1,
 								SNPCount:   678,
-								Phase:      0,
+								Origin:     0,
 							},
 						},
 						Citationref: []Citationref{{Hlink: "_C1ABCDEF1234567890"}},
