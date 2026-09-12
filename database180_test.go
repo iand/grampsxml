@@ -61,6 +61,7 @@ var wellFormedCases180 = []wellFormedCase{
     <dnamatch handle="_M1ABCDEF1234567890" change="1700000001" id="DM0001">
       <subject_test hlink="_T1ABCDEF1234567890"/>
       <match_test hlink="_T2ABCDEF1234567890"/>
+      <provider>GEDmatch</provider>
       <shared_cm val="142.3"/>
       <shared_cm_weighted val="138.7"/>
       <percent_shared val="0.0195"/>
@@ -93,6 +94,7 @@ var wellFormedCases180 = []wellFormedCase{
 						ID:                       new("DM0001"),
 						SubjectTest:              &SubjectTest{Hlink: "_T1ABCDEF1234567890"},
 						MatchTest:                &MatchTest{Hlink: "_T2ABCDEF1234567890"},
+						Provider:                 new("GEDmatch"),
 						SharedCM:                 &SharedCM{Val: 142.3},
 						SharedCMWeighted:         &SharedCMWeighted{Val: 138.7},
 						PercentShared:            &PercentShared{Val: 0.0195},

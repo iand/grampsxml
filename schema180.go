@@ -4,6 +4,12 @@ package grampsxml
 
 import "encoding/xml"
 
+// The types in this file follow data/grampsxml.rng on the dna-core branch of
+// the iand/gramps fork (https://github.com/iand/gramps).
+//
+// Last checked against: a98e32c6fe6b2ab5eefae88cf92ab0889a94d4cf
+// Last schema change:   917daea05fc090bffb8223305baa599c52a01994
+
 const grampsXMLVersion180 = "http://gramps-project.org/xml/1.8.0/"
 
 func unmarshalDatabase180(db *Database, d *xml.Decoder, start *xml.StartElement) error {
@@ -109,6 +115,7 @@ type DNAMatch struct {
 	Change                   string                    `xml:"change,attr"`
 	SubjectTest              *SubjectTest              `xml:"subject_test,omitempty"`
 	MatchTest                *MatchTest                `xml:"match_test,omitempty"`
+	Provider                 *string                   `xml:"provider,omitempty"`
 	SharedCM                 *SharedCM                 `xml:"shared_cm,omitempty"`
 	SharedCMWeighted         *SharedCMWeighted         `xml:"shared_cm_weighted,omitempty"`
 	PercentShared            *PercentShared            `xml:"percent_shared,omitempty"`
